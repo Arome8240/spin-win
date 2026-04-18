@@ -39,12 +39,12 @@ export default function Home() {
 
   const connectWallet = async () => {
     try {
-      if (!window.ethereum) {
+      if (typeof window.ethereum === 'undefined') {
         setError('Please install MetaMask');
         return;
       }
 
-      const provider = new ethers.BrowserProvider(window.ethereum);
+      const provider = new ethers.BrowserProvider(window.ethereum as any);
       const accounts = await provider.send("eth_requestAccounts", []);
       setAccount(accounts[0]);
 
@@ -78,7 +78,7 @@ export default function Home() {
     setError('');
 
     try {
-      const provider = new ethers.BrowserProvider(window.ethereum);
+      const provider = new ethers.BrowserProvider(window.ethereum as any);
       const signer = await provider.getSigner();
       
       const spinContract = new ethers.Contract(contractAddress, SPIN_AND_WIN_ABI, signer);
